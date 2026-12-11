@@ -1,0 +1,6 @@
+# 语言统计规则：核心逻辑在 app.js，JS 即主语言。
+# ffmpeg/ 是第三方运行时，移出统计，避免把 32 MB 的 vendored 代码算进占比。
+
+app.js              linguist-language=JavaScript
+ffmpeg/**           linguist-vendored
+OpenAudioExtractor.bat linguist-vendored
