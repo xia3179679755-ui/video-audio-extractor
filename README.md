@@ -97,3 +97,5 @@ video-audio-extractor/
 ## License
 
 MIT. ffmpeg.wasm and the FFmpeg core follow their own licences (LGPL/GPL depending on build).
+
+[MIT](LICENSE) © 2026 Lily Sterling

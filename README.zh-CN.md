@@ -93,3 +93,7 @@ video-audio-extractor/
 | 转换失败 | 确认视频格式受支持（MP4/MOV/MKV/AVI/WebM/FLV/M4V），或尝试较小的文件 |
 | 大文件转换慢 | ffmpeg.wasm 在浏览器内运行，速度不及原生 FFmpeg；请耐心等待或先用工具裁剪片段 |
 | 音频没有质量选项 | WAV 为无损 PCM 导出，码率选项仅对 MP3/AAC 生效 |
+
+## 许可
+
+[MIT](LICENSE) © 2026 Lily Sterling
