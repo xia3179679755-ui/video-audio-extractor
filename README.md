@@ -60,6 +60,21 @@ Then open `http://localhost:8000`. The FFmpeg runtime (roughly a 32 MB wasm file
 2. In the repository, open **Settings → Pages** and choose **Deploy from a branch**; set the branch to `main` and the folder to `/(root)`.
 3. Save, wait a moment, and GitHub publishes a public URL.
 
+## Languages and why each one
+
+| Language | What it owns | Why this language |
+|---|---|---|
+| **JavaScript** (plain, no framework) | The whole pipeline: file validation, drag-and-drop handling, FFmpeg invocation, progress reporting, cancellation, download. | The page must run from any static host with no build step, so the language has to be one the browser executes directly. Keeping it framework-free means the file you read is the file that runs, and refreshing the browser is the entire dev loop. |
+| **HTML + CSS** | The drop zone, format radio group, quality selector, progress bar and result panel. | Native form controls give the format and quality pickers correct semantics and keyboard behaviour for free; CSS handles the dark theme and layout without a line of JavaScript. |
+| **C** (compiled to WASM, third-party) | The actual transcoding: demuxing, decoding, resampling and encoding to MP3 / WAV / AAC. | Video codecs are performance-critical native code. Compiling FFmpeg to WebAssembly is what makes local, zero-upload conversion possible at all — it is the reason this tool can promise your file never leaves the machine. |
+| **Batch** | A one-line Windows launcher that opens the hosted page. | The only way to give a Windows user "double-click and it works" without shipping an executable. |
+
+### Why transcoding runs in WASM rather than on a server
+
+Uploading a video means trusting a stranger with the file, waiting for it to arrive, and waiting again for the result. Running FFmpeg inside the browser removes the upload entirely: the file is read locally, converted locally, and the result is written straight to disk. The 32 MB wasm core ships with the repository so nothing is downloaded at conversion time.
+
+---
+
 ## Layout
 
 ```text
